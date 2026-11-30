@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Proposal for Bergen Mobile Concrete · RevUp</title>
+<meta name="description" content="One call books the pour: a website built around how Bergen Mobile Concrete takes orders, plus Google visibility and Google Ads.">
+<meta name="theme-color" content="#2d2b27">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RevUp Agency Group"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Proposal for Bergen Mobile Concrete">
+<meta property="og:description" content="One call books the pour. Website, Google visibility and Google Ads.">
+<meta property="og:image" content="https://revupag.github.io/bergen-mobile-concrete-demo/p/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proposal for Bergen Mobile Concrete by RevUp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="p/img/icon.png"><link rel="apple-touch-icon" href="p/img/icon.png">
+<link rel="preload" href="p/fonts/cal-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="p/fonts/raleway-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className = 'js'</script>
+<style>
+@font-face{font-family:"Cal Sans";src:url(p/fonts/cal-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Raleway;src:url(p/fonts/raleway-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Raleway;src:url(p/fonts/raleway-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Raleway;src:url(p/fonts/raleway-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--graphite:#2d2b27;--electric:#d7f855;--stone:#6e6e5e;--perf:#01634c;--soft:#bebebe;--air:#f0efeb;--band:#8a8a7c;--num:#c3c3b9;--line:#d9d8d1;--white:#faf9f6;
+  --display:"Cal Sans",Poppins,system-ui,sans-serif;--body:Raleway,Lato,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(20px,env(safe-area-inset-left,0px));--hh:64px}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:899px){.row .sr{position:static;width:auto;height:auto;clip-path:none;font-weight:600}}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--air);color:var(--graphite);font:300 17px/1.5 var(--body);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font:400 1em/1 var(--display);letter-spacing:-.03em;word-spacing:.06em;text-wrap:balance;margin:0}
+h3{letter-spacing:-.02em;line-height:1.1}
+p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+b{font-weight:600}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--perf);outline-offset:3px}
+.dark :focus-visible,.green :focus-visible{outline-color:var(--electric)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:var(--pad)}
+section{padding-block:clamp(48px,7vw,96px)}
+.dark{background:var(--graphite);color:var(--air)}
+.green{background:var(--perf);color:var(--air)}
+.mut{color:var(--stone)}.dark .mut,.green .mut{color:#cfcfc4}
+.h2{font-size:clamp(40px,6.4vw,78px)}
+.h2 .t{color:var(--band)}.dark .h2 .t{color:#8f8f82}.green .h2 .t{color:#9ad1bd}
+.sub{font-size:18px;max-width:560px;margin-top:16px}
+.marker{display:flex;gap:22px;align-items:baseline;border-bottom:1px solid currentColor;padding-bottom:10px;margin-bottom:28px;font-size:15px;font-weight:500}
+.marker span:first-child{min-width:44px}
+.iso{display:block;width:17px;aspect-ratio:183/160;background:url(p/img/iso-graphite.webp) center/contain no-repeat;flex:none}
+.dark .iso,.green .iso,.iso.e{background-image:url(p/img/iso-electric.webp)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 10px 0 26px;border:0;border-radius:99px;background:var(--electric);color:var(--graphite);font:600 17px/1.1 var(--body);text-decoration:none;text-align:center;transition:transform .18s var(--ease),background-color .18s}
+.btn .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--graphite);flex:none;transition:transform .3s var(--ease)}
+.btn .go .iso{width:15px;background-image:url(p/img/iso-electric.webp)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;padding:0 26px}
+.btn.ink{background:var(--graphite);color:var(--electric)}.btn.ink .go{background:var(--electric)}.btn.ink .go .iso{background-image:url(p/img/iso-graphite.webp)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.btn:hover .go{transform:rotate(-12deg) scale(1.06)}}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:50;height:var(--hh);background:var(--air);border-bottom:1px solid var(--graphite)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:18px}
+.duo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.duo>img{height:32px;width:auto}
+.duo .bmc{display:grid;place-items:center;height:44px;padding:3px 8px;border-radius:10px;background:var(--graphite);position:relative;margin-left:12px}
+.duo .bmc::before{content:"";position:absolute;left:-13px;top:9px;bottom:9px;width:1px;background:var(--soft)}
+.duo .bmc img{height:38px;width:auto}
+.nav{display:flex;align-items:center;gap:24px;margin-left:auto;font-weight:500;font-size:15px}
+.nav a:not(.pill){text-decoration:none;padding-block:10px;position:relative}
+.nav a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:var(--graphite);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease)}
+.nav a.on::after{transform:none}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 8px 0 18px;border-radius:99px;background:var(--graphite);color:var(--electric);font-weight:600;text-decoration:none;white-space:nowrap}
+.pill .iso{width:14px}
+.pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--electric)}
+.pill i .iso{background-image:url(p/img/iso-graphite.webp)}
+.prog{position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--electric);transform:scaleX(var(--p,0));transform-origin:0 50%}
+@media(max-width:899px){.nav a:not(.pill){display:none}.duo>img{height:27px}.duo .bmc{height:40px}.duo .bmc img{height:34px}}
+@media(max-width:400px){.pill{padding-left:14px;gap:7px;font-size:14px}.duo{gap:11px}.duo .bmc{margin-left:9px}.duo .bmc::before{left:-11px}}
+@media(max-width:340px){.pill b{display:none}.pill{padding:0 6px}}
+
+/* hero */
+.hero{padding-block:34px 56px;overflow:hidden}
+.hg{display:grid;gap:34px;align-items:center}
+.for{font-size:15px;font-weight:500;color:var(--stone)}
+.hero h1{font-size:clamp(52px,14vw,112px);line-height:.96;margin-top:14px}
+.hero h1 span{display:block;color:var(--band)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:520px;margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+@media(max-width:899px){.chips{display:none}}
+.chips span{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--graphite);font-size:14px;font-weight:500}
+.chips span.e{background:var(--electric);box-shadow:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+/* the phone tells Matt's own workflow */
+.phone{position:relative;justify-self:center;width:min(100%,330px);padding:12px;border-radius:44px;background:var(--graphite);box-shadow:0 34px 60px -24px rgba(45,43,39,.55)}
+.scr{position:relative;height:clamp(430px,118vw,500px);border-radius:33px;background:#1b1a17;color:var(--air);overflow:hidden}
+.bar{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:13px;font-weight:600}
+.bar i{width:64px;height:18px;border-radius:99px;background:#000;position:absolute;left:50%;top:10px;transform:translateX(-50%)}
+.st{position:absolute;inset:44px 0 0;display:flex;flex-direction:column;padding:12px 18px 18px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .55s var(--ease);pointer-events:none}
+.st.on{opacity:1;transform:none}
+.call{align-items:center;text-align:center;padding-top:34px}
+.call .av{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--graphite);box-shadow:0 0 0 0 rgba(215,248,85,.5);animation:ring 1.6s infinite}
+.call .av img{width:82px}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(215,248,85,0)}100%{box-shadow:0 0 0 0 rgba(215,248,85,0)}}
+.call h3{font-size:30px;margin-top:20px}
+.call .num{margin-top:6px;font-size:15px;color:#bdbdb2}
+.call .tm{margin-top:4px;font-size:15px;font-variant-numeric:tabular-nums;color:var(--electric);font-weight:600}
+.call .keys{display:grid;grid-template-columns:repeat(3,52px);gap:16px 24px;margin-top:auto}
+.call .keys i{width:52px;height:52px;border-radius:50%;background:#34322d}
+.call .end{grid-column:2;background:#e5484d!important}
+.msgs{gap:10px}
+.msgs .who{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #34322d;font-weight:600;font-size:15px}
+.msgs .who img{width:36px;height:36px;object-fit:contain;border-radius:50%;background:var(--graphite);padding:2px}
+.bub{align-self:flex-end;max-width:92%;margin-top:8px;padding:12px 14px;border-radius:20px 20px 6px 20px;background:var(--electric);color:var(--graphite);font-size:15px;line-height:1.38;font-weight:500;min-height:46px}
+.bub .cur{display:inline-block;width:2px;height:15px;background:var(--graphite);vertical-align:-2px;margin-left:1px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.dl{align-self:flex-end;font-size:12px;color:#9f9f94;opacity:0;transition:opacity .3s}.dl.on{opacity:1}
+.box{margin-top:auto;padding:12px;border-radius:16px;background:#26241f;font-size:13px;color:#cfcfc4}
+.box b{display:block;color:var(--air);font-size:12px;font-weight:600;margin-bottom:6px}
+.box p{padding:9px 12px;border-radius:12px;background:#1b1a17;color:#9f9f94}
+.box .send{display:flex;justify-content:center;align-items:center;margin-top:9px;min-height:40px;border-radius:12px;background:var(--electric);color:var(--graphite);font-weight:600;font-size:14px;transition:transform .2s}
+.box .send.tap{transform:scale(.94)}
+.ok{justify-content:center;gap:14px}
+.ok .card{padding:18px;border-radius:22px;background:var(--perf)}
+.ok .card .iso{width:24px;margin-bottom:12px}
+.ok h3{font-size:26px;color:var(--air)}
+.ok .card p{margin-top:8px;font-size:14px;color:#cfe6dc}
+.ok .sum{padding:14px;border-radius:18px;background:#26241f;font-size:14px;line-height:1.5}
+.ok .sum b{display:block;color:var(--electric);font-size:12px;margin-bottom:4px}
+.steps{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.steps span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--stone);transition:background-color .3s,color .3s}
+.steps span.on{background:var(--graphite);color:var(--electric)}
+@media(min-width:900px){.hg{grid-template-columns:1.25fr 1fr;gap:56px}.hero{padding-block:56px 84px}.phone{justify-self:end}}
+
+/* feedback */
+.fb{border-top:1px solid var(--graphite)}
+.fb li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.fb .n{font:400 22px/1.1 var(--display);color:var(--perf)}
+.fb p{font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.tag{grid-column:3;justify-self:end;display:inline-flex;white-space:nowrap;align-items:center;gap:7px;margin-top:1px;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.04em;box-shadow:inset 0 0 0 1px var(--graphite);transition:background-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.tag svg{width:13px;height:13px;stroke:currentColor;stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s .15s}
+.js .fb li .tag{transform:scale(.9);opacity:.35}
+.fb li.on .tag{transform:none;opacity:1}
+.fb li.on .tag.d{background:var(--electric);box-shadow:none}
+.fb li.on .tag svg{stroke-dashoffset:0}
+@media(max-width:899px){.tag svg+*{display:none}}
+.todo{margin-top:18px;font-size:14px;color:var(--stone);max-width:760px}
+@media(min-width:900px){.fbg{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.fb li{grid-template-columns:44px 1fr auto;gap:18px;align-items:center}.tag{grid-column:auto;margin:0}}
+
+/* before and after */
+.cmp{display:grid;gap:34px;margin-top:34px;align-items:start}
+.slider{position:relative;justify-self:center;width:min(100%,260px);padding:10px;border-radius:40px;background:#111;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.sv{position:relative;aspect-ratio:600/1298;max-height:600px;border-radius:30px;overflow:hidden;background:#000;--x:100%}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sv .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.sv .h{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--electric);pointer-events:none}
+.sv .h::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:var(--electric) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d2b27' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
+.sv .lb{position:absolute;top:14px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:600;background:rgba(17,17,17,.82);color:#fff}
+.sv .lb.l{left:12px}.sv .lb.r{right:12px;background:var(--electric);color:var(--graphite)}
+.sv input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.tbl{border-top:1px solid #57544d}
+.tbl .hd{display:none}
+.row{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid #57544d}
+.row h3{font:600 16px/1.3 var(--body);letter-spacing:0;color:var(--electric)}
+.row div{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:15.5px;line-height:1.4}
+.row .was{color:#a9a99d}
+.row svg{width:18px;height:18px;margin-top:2px;fill:none;stroke-width:2.6;stroke-linecap:round}
+.row .was svg{stroke:#8f8f82}.row .now svg{stroke:var(--electric)}
+.js .row{opacity:.15;transform:translateY(10px);transition:opacity .5s,transform .6s var(--ease)}
+.row.on{opacity:1!important;transform:none!important}
+.cmp-note{margin-top:14px;font-size:13px;color:#a9a99d}
+@media(min-width:900px){.slider{width:320px}.cmp{grid-template-columns:330px 1fr;gap:64px}
+  .tbl .hd{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:24px;padding:10px 0;font-size:13px;font-weight:600;color:#a9a99d;border-bottom:1px solid #57544d}
+  .row{grid-template-columns:1.1fr 1fr 1fr;gap:24px;align-items:start}.row h3{color:var(--air)}}
+
+/* google */
+.flow{display:grid;gap:12px;margin-top:34px;counter-reset:f}
+.flow li{position:relative;padding:22px;border-radius:22px;background:rgba(255,255,255,.08);overflow:hidden}
+.flow li::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--electric);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease)}
+.flow li.on::before{transform:none}
+.flow li.on{background:rgba(255,255,255,.13)}
+.flow .w{font-size:13px;font-weight:600;color:#9ad1bd}
+.flow h3{font-size:28px;margin:6px 0 8px}
+.flow p{font-size:15.5px;line-height:1.45;color:#dfeee8}
+@media(min-width:900px){.flow{grid-template-columns:repeat(3,1fr);gap:18px}}
+
+/* ads */
+.stats{display:grid;gap:12px;margin-top:34px}
+.stat{padding:22px;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.stat.k{background:var(--graphite);color:var(--air)}
+.stat .big{font:400 clamp(48px,6vw,70px)/1 var(--display);letter-spacing:-.03em;color:var(--perf);font-variant-numeric:tabular-nums}
+.stat.k .big{color:var(--electric)}
+.stat h3{font-size:22px;margin:8px 0 6px}
+.stat p{font-size:15px;line-height:1.45;color:var(--stone)}.stat.k p{color:#bdbdb2}
+.src{margin-top:12px;font-size:13px;color:var(--stone)}
+@media(min-width:900px){.stats{grid-template-columns:repeat(3,1fr);gap:18px}}
+.vs{display:grid;gap:26px;margin-top:56px;align-items:center}
+.vs h3.h2{font-size:clamp(36px,5vw,60px)}
+.sw{display:inline-grid;grid-template-columns:1fr 1fr;margin-top:22px;padding:5px;border-radius:99px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.sw::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:99px;background:var(--graphite);transition:transform .5s var(--ease)}
+.sw[data-m="on"]::before{transform:translateX(100%)}
+.sw button{position:relative;min-height:44px;padding:0 18px;border:0;background:none;font-weight:600;font-size:15px;transition:color .3s}
+.sw button[aria-pressed="true"]{color:var(--electric)}
+.chart{padding:22px;border-radius:22px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1px solid var(--graphite)}
+.bars i{flex:1;height:calc(var(--h)*100%);min-height:2px;border-radius:6px 6px 0 0;background:var(--perf);transition:height .7s var(--ease),background-color .5s}
+.bars i.l{background:repeating-linear-gradient(-45deg,var(--soft) 0 5px,#d6d5ce 5px 10px)}
+.chart .cap{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--stone)}
+.chart ul{display:grid;gap:8px;margin-top:18px;font-size:15.5px}
+.chart li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.chart li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--graphite)}
+.chart .res{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:400 24px/1.15 var(--display);letter-spacing:-.02em}
+.chart[data-m="on"] .res{color:var(--perf)}
+.legend{display:inline-flex;align-items:center;gap:7px}.legend i{width:14px;height:10px;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--soft) 0 3px,#d6d5ce 3px 6px)}
+@media(min-width:900px){.vs{grid-template-columns:1fr 1fr;gap:56px}}
+.feat{display:grid;gap:20px;margin-top:48px}
+.feat li{border-top:3px solid var(--perf);padding-top:12px}
+.feat h3{font-size:22px}
+.feat p{margin-top:6px;font-size:15.5px;line-height:1.45;color:var(--stone)}
+@media(min-width:900px){.feat{grid-template-columns:repeat(3,1fr);gap:28px}}
+
+/* investment */
+.plans{display:grid;gap:14px}
+.plan{display:flex;flex-direction:column;padding:26px;border-radius:26px;background:#38362f;box-shadow:inset 0 0 0 1px #57544d}
+.plan .k{font-size:13px;font-weight:600;color:var(--electric)}
+.plan h3{font-size:clamp(28px,3vw,36px);margin-top:10px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:16px}
+.price b{font:400 clamp(56px,7vw,84px)/1 var(--display);letter-spacing:-.03em;color:var(--electric)}
+.price span{font-size:15px;color:#cfcfc4}
+.then{margin-top:6px;font-size:15px;color:#cfcfc4}.then b{color:var(--air)}
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pr2 div{border-top:1px solid #57544d;padding-top:10px}
+.pr2 span{display:block;font-size:13px;color:#cfcfc4}
+.pr2 b{display:block;margin-top:4px;font:400 clamp(38px,4.4vw,52px)/1 var(--display);letter-spacing:-.03em;color:var(--air)}
+.plan ul{display:grid;gap:10px;margin-top:22px;font-size:15.5px;line-height:1.4}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.plan li .iso{width:15px;margin-top:4px}
+.plan .fine{margin-top:auto;padding-top:20px;font-size:13px;color:#a9a99d}
+.paid{display:grid;gap:6px;margin-top:14px;padding:18px 22px;border-radius:22px;box-shadow:inset 0 0 0 1px #57544d;font-size:15px;color:#cfcfc4}
+.paid b{color:var(--electric);font:400 20px/1.1 var(--display)}
+@media(min-width:900px){.plans{grid-template-columns:1fr 1fr;gap:18px}.paid{grid-template-columns:auto 1fr;gap:24px;align-items:center}}
+
+/* ownership */
+.own{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+.own li .iso{width:22px;margin-bottom:10px;background-image:url(p/img/iso-graphite.webp);filter:none}
+.own h3{font-size:clamp(20px,2vw,24px)}
+.own p{margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--stone)}
+@media(min-width:900px){.own{grid-template-columns:repeat(4,1fr);gap:28px}.own li{border-left:1px solid var(--line);padding-left:18px}.own li:first-child{border:0;padding-left:0}}
+
+/* close */
+.end{background:var(--electric)}
+.eg{display:grid;gap:30px;align-items:center}
+.end p.sub{color:#3d3b35}
+.end .acts{margin-top:28px}
+.end .btn.ink{min-height:64px;font-size:19px;padding-left:30px}
+.card2{padding:22px;border-radius:24px;background:var(--graphite);color:var(--air);font-size:15px}
+.card2 div{padding:10px 0;border-bottom:1px solid #4a4842}.card2 div:last-child{border:0}
+.card2 span{display:block;font-size:12px;color:#a9a99d}
+.card2 a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px;text-decoration:none;font-weight:500}
+@media(hover:hover){.card2 a:hover{color:var(--electric)}}
+@media(min-width:900px){.eg{grid-template-columns:1.3fr 1fr;gap:64px}}
+footer{background:var(--graphite);color:var(--band);padding-block:40px 28px}
+footer .big{font:400 clamp(40px,6vw,74px)/1 var(--display);letter-spacing:-.03em}
+footer .bt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid #57544d;font-size:13px;color:#a9a99d}
+footer img{height:30px;width:auto}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="duo" href="#top" aria-label="RevUp, proposal for Bergen Mobile Concrete"><img src="p/img/revup-for-light-bg.webp" width="572" height="160" alt="RevUp"><span class="bmc"><img src="img/logo.webp" width="820" height="600" alt="Bergen Mobile Concrete"></span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#feedback">Your feedback</a><a href="#compare">Before and after</a><a href="#google">Google</a><a href="#investment">Investment</a>
+      <a class="pill" href="site/"><b>My website</b><i><span class="iso"></span></i></a>
+    </nav>
+  </div>
+  <span class="prog" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hg">
+    <div>
+      <p class="for">Proposal for Bergen Mobile Concrete LLC</p>
+      <h1>One call books <span>the pour.</span></h1>
+      <p class="lead">A website built around how you already take orders: <b>call dispatch, then confirm by text.</b> Plus Google visibility that keeps the trucks and pumps booked.</p>
+      <div class="chips"><span class="e">Call to order</span><span class="e">Text to confirm</span><span>Pumping page</span><span>North Jersey</span></div>
+      <div class="acts"><a class="btn" href="site/">See my website<span class="go"><span class="iso"></span></span></a><a class="btn o" href="#feedback">Read the plan</a></div>
+    </div>
+    <div>
+      <div class="phone" aria-label="Animation: a mason calls dispatch, then texts the agreed order" role="img">
+        <div class="scr">
+          <div class="bar"><span>9:41</span><i></i><span>5G</span></div>
+          <div class="st call on" data-s="0">
+            <div class="av"><img src="img/logo.webp" width="820" height="600" alt=""></div>
+            <h3>Dispatch</h3><p class="num">201-797-7550</p><p class="tm" id="tm">calling…</p>
+            <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="end"></i></div>
+          </div>
+          <div class="st msgs" data-s="1">
+            <div class="who"><img src="img/logo.webp" width="820" height="600" alt="">Dispatch</div>
+            <div class="bub" id="bub"></div><span class="dl" id="dl">Delivered</span>
+            <div class="box"><b>Text my pour details</b><p>8 yards · Paramus · Friday · line pump</p><span class="send" id="send">Send to dispatch</span></div>
+          </div>
+          <div class="st ok" data-s="2">
+            <div class="card"><span class="iso e"></span><h3>Dispatch confirms</h3><p>Pricing, equipment and schedule.</p></div>
+            <div class="sum"><b>In writing for Overwatch</b>8 yards · Paramus · Friday · footing · line pump</div>
+          </div>
+        </div>
+      </div>
+      <div class="steps" aria-hidden="true"><span class="on">1 · Call</span><span>2 · Text</span><span>3 · Confirmed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback" style="padding-top:0">
+  <div class="wrap">
+    <p class="marker"><span>/01</span><span>What you asked for, where it stands</span></p>
+    <div class="fbg">
+      <h2 class="h2">Your feedback, <span class="t">built in.</span></h2>
+      <ol class="fb">
+        <li><span class="n">1</span><p><b>Call first, text second.</b> “Call dispatch to order” and “Text dispatch” on every page. No email in ordering.</p><span class="tag d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>In the demo</span><span class="sr">In the demo</span></span></li>
+        <li><span class="n">2</span><p><b>Text my pour details</b> from the calculator, editable. “I know my yards” kept.</p><span class="tag d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>In the demo</span><span class="sr">In the demo</span></span></li>
+        <li><span class="n">3</span><p><b>Pumping page</b> at your current address: 2½″ line, 4″ line and the 33-meter Z-fold boom.</p><span class="tag d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>In the demo</span><span class="sr">In the demo</span></span></li>
+        <li><span class="n">4</span><p><b>Delivery language</b> with the standard delivery charge, ¼-yard estimates and the boom wording fixed.</p><span class="tag d"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg><span>In the demo</span><span class="sr">In the demo</span></span></li>
+        <li><span class="n">5</span><p><b>Keep your Google visibility</b> on your own domain.</p><span class="tag">Plan below</span></li>
+        <li><span class="n">6</span><p><b>Google Ads</b> when there’s room on the schedule.</p><span class="tag">Plan below</span></li>
+        <li><span class="n">7</span><p><b>Pricing and ownership</b>, itemized.</p><span class="tag">Below</span></li>
+      </ol>
+    </div>
+    <p class="todo">Before launch: real BMC job photos on the pumping page, the dispatch number confirmed on every button, and a test on a physical iPhone. Up to 3 rounds of changes, or we start fresh.</p>
+  </div>
+</section>
+
+<section class="dark" id="compare">
+  <div class="wrap">
+    <p class="marker"><span>/02</span><span>Your current site and the new one</span></p>
+    <h2 class="h2">Before <span class="t">and after.</span></h2>
+    <p class="sub mut">Same business, same domain. One site shows the logo; the other books pours.</p>
+    <div class="cmp">
+      <div class="slider">
+        <div class="sv" id="sv">
+          <img src="p/img/after.webp" width="600" height="1298" alt="The new Bergen Mobile Concrete home page on a phone, with call and text buttons" loading="lazy">
+          <img class="b" src="p/img/before.webp" width="600" height="1298" alt="The current Bergen Mobile Concrete home page on a phone, showing only the logo" loading="lazy">
+          <span class="lb l">Before</span><span class="lb r">Now</span><span class="h" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="100" aria-label="Slide to compare the current site and the new one">
+        </div>
+      </div>
+      <div>
+        <div class="tbl">
+          <div class="hd"><span></span><span>Before</span><span>Now</span></div>
+          {{rows}}
+        </div>
+        <p class="cmp-note">Checked on a phone, November 29, 2026: bergenmobileconcrete.com and the new demo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="green" id="google">
+  <div class="wrap">
+    <p class="marker"><span>/03</span><span>Keeping your Google visibility</span></p>
+    <h2 class="h2">Same domain. <span class="t">Same rankings.</span></h2>
+    <p class="sub mut">The new site stays on www.bergenmobileconcrete.com. Before anything changes, we study what already works for BMC.</p>
+    <ol class="flow">
+      <li><span class="w">Before launch</span><h3>Research</h3><p>12 months of the pages and searches that brought you traffic and calls, plus your Google profile and reviews.</p></li>
+      <li><span class="w">At launch</span><h3>Migration</h3><p>Everything moves over. Pages that bring traffic keep their address; any that change get a permanent (301) redirect.</p></li>
+      <li><span class="w">After launch</span><h3>Monitoring</h3><p>Search Console and Analytics checked weekly for the first month: rankings, traffic, calls and broken links, fixed within 24 hours.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="ads">
+  <div class="wrap">
+    <p class="marker"><span>/04</span><span>What the data says for North Jersey</span></p>
+    <h2 class="h2">Google Ads <span class="t">that keep trucks booked.</span></h2>
+    <div class="stats">
+      <div class="stat"><p class="big"><span data-n="10">10</span>–<span data-n="100">100</span></p><h3>Searches a month</h3><p>For each main term (“concrete delivery”, “concrete pumping”, “ready mix concrete”) in Bergen and Passaic counties. “Short load concrete” reaches 100–1K.</p></div>
+      <div class="stat k"><p class="big">~$<span data-n="18">18</span></p><h3>Average click in peak season</h3><p>Google’s forecast for May 2027. Few searches, high intent: every click is someone close to pouring.</p></div>
+      <div class="stat"><p class="big">$<span data-n="500">500</span></p><h3>Recommended start</h3><p>Monthly ad budget, paid directly to Google. We scale it up or down with your schedule.</p></div>
+    </div>
+    <p class="src">Source: Google Ads Keyword Planner, Bergen and Passaic counties, NJ. Estimates; real costs depend on competition and season.</p>
+
+    <div class="vs">
+      <div>
+        <h3 class="h2">Steady beats <span class="t">on and off.</span></h3>
+        <p class="sub">We understand wanting ads only when bookings are light. The data points to a better way: keep campaigns running and adjust the budget.</p>
+        <div class="sw" id="sw" data-m="off" role="group" aria-label="Compare two ways to run ads"><button type="button" aria-pressed="true" data-m="off">On and off</button><button type="button" aria-pressed="false" data-m="on">Always on</button></div>
+      </div>
+      <div class="chart" id="chart" data-m="off">
+        <div class="bars" aria-hidden="true">{{bars}}</div>
+        <p class="cap"><span>Weekly ad budget, illustration</span><span class="legend" id="leg"><i></i>Google learning again</span></p>
+        <ul id="pts"><li>Every pause interrupts what Google has learned</li><li>Clicks stay expensive</li><li>No history to show which towns and pours book best</li></ul>
+        <p class="res" id="res">Paying more for every booking</p>
+      </div>
+    </div>
+
+    <ul class="feat">
+      <li><h3>Targeted</h3><p>Search ads only in the North Jersey towns and pour types you want: footings, slabs, short loads, concrete + pump.</p></li>
+      <li><h3>Calls and texts tracked</h3><p>Every “Call dispatch” and “Text dispatch” tap from an ad is recorded, with Google call tracking.</p></li>
+      <li><h3>Cost per booked pour</h3><p>Each month we match ad calls and texts to the jobs booked in Overwatch, so you see what it cost to book a pour, especially concrete-and-pump jobs.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark" id="investment">
+  <div class="wrap">
+    <p class="marker"><span>/05</span><span>Investment</span></p>
+    <div class="plans">
+      <article class="plan">
+        <p class="k">Option A · Complete growth plan</p>
+        <h3>Website free + everything Google</h3>
+        <p class="price"><b>$550</b><span>/mo · first 3 months</span></p>
+        <p class="then">Then <b>$750/mo</b>, month to month. 3-month minimum.</p>
+        <ul>
+          <li><span class="iso"></span><span><b>New website, free:</b> build, full migration and digital history research</span></li>
+          <li><span class="iso"></span><span><b>Google Ads</b> setup and management</span></li>
+          <li><span class="iso"></span><span><b>Google Business Profile</b> management</span></li>
+          <li><span class="iso"></span><span><b>Advanced SEO</b> and visibility in AI platforms (ChatGPT, Gemini)</span></li>
+          <li><span class="iso"></span><span><b>Website maintenance and management</b>, including basic changes</span></li>
+        </ul>
+        <p class="fine">Sold as one package: services can’t be split to lower the fee.</p>
+      </article>
+      <article class="plan">
+        <p class="k">Option B · Website only</p>
+        <h3>One-time payment</h3>
+        <div class="pr2"><div><span>Basic: as you see it</span><b>$1,590</b></div><div><span>With admin panel</span><b>$2,390</b></div></div>
+        <ul>
+          <li><span class="iso"></span><span><b>Full migration</b> of everything you have today</span></li>
+          <li><span class="iso"></span><span><b>Research</b> of BMC’s digital history to keep what works</span></li>
+          <li><span class="iso"></span><span><b>Up to 3 rounds</b> of changes</span></li>
+          <li><span class="iso"></span><span><b>Admin panel:</b> you or your team edit text and images yourselves, no code and no need for us</span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="paid"><b>Paid directly by BMC</b><span>Hosting (to the hosting company), domain, and Google Ads spend (to Google; recommended start $500/mo). Never marked up by us.</span></p>
+  </div>
+</section>
+
+<section id="ownership">
+  <div class="wrap">
+    <p class="marker"><span>/06</span><span>Ownership, timeline and support</span></p>
+    <ul class="own">
+      <li><span class="iso"></span><h3>Everything in BMC’s name</h3><p>Domain, Google Ads account, Analytics, Search Console and Business Profile. We work with access you grant.</p></li>
+      <li><span class="iso"></span><h3>Your website files</h3><p>You receive the full code folder of the site. It’s yours, with us or without us.</p></li>
+      <li><span class="iso"></span><h3>2–3 weeks to launch</h3><p>Depends on how often we meet and on receiving the access and data needed to migrate properly.</p></li>
+      <li><span class="iso"></span><h3>Support 24/7</h3><p>We reply in minutes by WhatsApp, text, email or phone. Any change or information you need, done within 24 hours.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end" id="walk">
+  <div class="wrap eg">
+    <div>
+      <h2 class="h2">Let’s walk through it.</h2>
+      <p class="sub">On our next call: the pumping page on an iPhone and your example. A mason in Paramus needs 8 yards and a line pump, calls from the page, then texts the agreed details without retyping the job.</p>
+      <div class="acts"><a class="btn ink" href="site/">See my new website<span class="go"><span class="iso"></span></span></a></div>
+    </div>
+    <div class="card2">
+      <div><span>Agency</span>Rev Up Agency Group</div>
+      <div><span>Email</span><a href="mailto:info@revupagencygroup.com">info@revupagencygroup.com</a></div>
+      <div><span>Web</span><a href="https://revupagencygroup.com" target="_blank" rel="noopener">revupagencygroup.com</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Driven by data.<br>Powered by growth.</p>
+    <div class="bt"><img src="p/img/revup-for-dark-bg.webp" width="819" height="260" alt="RevUp"><span>© 2026 RevUp Agency Group LLC · Proposal for Bergen Mobile Concrete</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seen = (el, fn, t = .35) => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } }), { threshold: t }); (el.length !== undefined ? el : [el]).forEach(x => io.observe(x)); };
+
+/* header: reading progress and the section you're in */
+const prog = $('.prog'), links = $$('.nav a[href^="#"]'), secs = links.map(a => $(a.getAttribute('href')));
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty('--p', h > 0 ? scrollY / h : 0);
+  let cur = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = i; }); links.forEach((a, i) => a.classList.toggle('on', i === cur));
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* hero phone: call, text, confirmed; plays while visible */
+const st = $$('.st'), dots = $$('.steps span'), bub = $('#bub'), tm = $('#tm'), dl = $('#dl'), send = $('#send');
+const TEXT = "Hi Matt, I'm looking for 8 yards in Paramus on Friday for a footing. I think we'll need a line pump.";
+const show = i => { st.forEach((s, j) => s.classList.toggle('on', j === i)); dots.forEach((d, j) => d.classList.toggle('on', j === i)); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let live = false, running = false;
+async function story() {
+  if (running) return; running = true;
+  while (live) {
+    show(0); bub.textContent = ''; dl.classList.remove('on'); tm.textContent = 'calling…'; await wait(1300);
+    for (let s = 1; s <= 38 && live; s += 3) { tm.textContent = `0:${String(s).padStart(2, '0')}`; await wait(130); }
+    await wait(500); show(1); await wait(600);
+    for (let k = 0; k <= TEXT.length && live; k += 2) { bub.innerHTML = TEXT.slice(0, k).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '<span class="cur"></span>'; await wait(28); }
+    bub.textContent = TEXT; send.classList.add('tap'); await wait(220); send.classList.remove('tap'); dl.classList.add('on'); await wait(1300);
+    show(2); await wait(3200);
+  }
+  running = false;
+}
+if (still) { show(1); bub.textContent = TEXT; dl.classList.add('on'); }
+else new IntersectionObserver(e => { live = e[0].isIntersecting; if (live) story(); }, { threshold: .3 }).observe($('.phone'));
+
+/* feedback rows tick one after another */
+seen($('.fb'), fb => [...fb.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), still ? 0 : 140 * i)), .2);
+
+/* before and after: sweeps once on its own, then follows the finger */
+const sv = $('#sv'), rng = sv.querySelector('input');
+const setX = v => { sv.style.setProperty('--x', v + '%'); rng.value = v; };
+let touched = false; rng.addEventListener('input', () => { touched = true; setX(rng.value); });
+seen(sv, () => {
+  if (still || touched) return setX(50);
+  const t0 = performance.now(), path = t => t < 1 ? 100 - 85 * (1 - (1 - t) ** 3) : 15 + 35 * (1 - (1 - Math.min(1, t - 1)) ** 3);
+  const step = now => { if (touched) return; const t = (now - t0) / 1100; setX(Math.round(path(t) * 10) / 10); if (t < 2) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}, .5);
+seen($$('.row'), r => r.classList.add('on'), .4);
+
+/* google: the three steps light up in order */
+seen($('.flow'), f => [...f.children].forEach((li, i) => setTimeout(() => li.classList.add('on'), still ? 0 : 600 * i)), .3);
+
+/* ads: numbers count up */
+seen($$('[data-n]'), el => {
+  const n = +el.dataset.n; if (still) return;
+  const t0 = performance.now(), d = 1100, step = now => { const t = Math.min(1, (now - t0) / d); el.textContent = Math.round(n * (1 - (1 - t) ** 3)); if (t < 1) requestAnimationFrame(step); };
+  el.textContent = 0; requestAnimationFrame(step);
+}, .6);
+
+/* ads: on and off vs always on */
+const sw = $('#sw'), chart = $('#chart'), bars = $$('.bars i'), pts = $('#pts'), res = $('#res'), leg = $('#leg');
+const M = {
+  off: { h: [0, 0, .7, .7, 0, 0, .7, .7, .7, 0, 0, .7], l: [2, 6, 11], pts: ['Every pause interrupts what Google has learned', 'Clicks stay expensive', 'No history to show which towns and pours book best'], res: 'Paying more for every booking' },
+  on: { h: [.45, .3, .8, .9, .5, .35, .85, .95, .9, .45, .3, .8], l: [], pts: ['Light schedule: we raise the budget', 'Trucks and pumps booked: we lower it', 'Google keeps learning which searches turn into pours'], res: 'Cheaper clicks and customers over time' }
+};
+let picked = false;
+const mode = m => {
+  sw.dataset.m = chart.dataset.m = m; sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  bars.forEach((b, i) => { b.style.setProperty('--h', M[m].h[i]); b.classList.toggle('l', M[m].l.includes(i)); });
+  pts.innerHTML = M[m].pts.map(t => `<li>${t}</li>`).join(''); res.textContent = M[m].res; leg.style.visibility = m === 'off' ? 'visible' : 'hidden';
+};
+sw.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { picked = true; mode(b.dataset.m); }));
+mode('off');
+seen(chart, () => { if (!still) setTimeout(() => { if (!picked) mode('on'); }, 2400); }, .6);
+})();
+</script>
+</body>
+</html>

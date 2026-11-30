@@ -1,12 +1,31 @@
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---- Language: the page is English or Spanish; texts to dispatch always go in English ---- */
+const ES = document.documentElement.lang === 'es';
+const L = ES ? {
+  yd: 'yardas cúbicas', jobs: ['Patio de 12 × 16 pies', 'Entrada de 18 × 24 pies', 'Andén de 3 × 30 pies', 'Zapata de 60 pies'], add: 'Agrega tus medidas',
+  slab: (a, b, c) => `Losa de ${a} × ${b} pies, ${c} pulg. de espesor`, foot: (a, b, c) => `Zapata o muro de ${a} pies de largo, ${b} pulg. de ancho y ${c} de profundidad`,
+  col: (d, h, n) => `${n} columnas redondas de ${d} pulg. de diámetro y ${h} pies de alto`, yds: y => `${y} yardas cúbicas`,
+  u: 'yardas', ue: 'yardas, aproximado', own: 'Tus yardas', est: 'Yardas aproximadas', fill: 'Llena todas las medidas para ver tus yardas.', big: 'Es un trabajo grande. Llama a despacho y lo planeamos contigo.',
+  round: 'Redondeado al siguiente cuarto de yarda. ', one: 'Cabe en un camión.', loads: n => `Unas ${n} cargas de camión.`, none: 'Sin llenar', empty: 'Agrega tus medidas y aquí aparece tu texto.',
+  ft: 'pies', inch: 'pulg.', copied: 'Copiado', fail: 'No se pudo copiar, llama a despacho', copy: 'Copia el texto', pause: 'Pausar', play: 'Reproducir', of: 'de', locale: 'es-US',
+  what: { Slab: 'Losa', Footing: 'Zapata', Patio: 'Patio', Driveway: 'Entrada', Walkway: 'Andén', 'Garage slab': 'Losa de garaje' }
+} : {
+  yd: 'cubic yards', jobs: ['Patio, 12 × 16 ft', 'Driveway, 18 × 24 ft', 'Walkway, 3 × 30 ft', 'Footing, 60 ft run'], add: 'Add your sizes',
+  slab: (a, b, c) => `Slab, ${a} × ${b} ft, ${c} in thick`, foot: (a, b, c) => `Footing or wall, ${a} ft long, ${b} in wide, ${c} in deep`,
+  col: (d, h, n) => `${n} round columns, ${d} in across, ${h} ft tall`, yds: y => `${y} cubic yards`,
+  u: 'yards', ue: 'yards, estimated', own: 'Your yardage', est: 'Estimated yardage', fill: 'Fill in every size to see your yards.', big: 'That’s a big one. Call dispatch and we’ll plan it with you.',
+  round: 'Rounded up to the next quarter yard. ', one: 'Fits on one truck.', loads: n => `About ${n} truckloads.`, none: 'Not filled in', empty: 'Add your sizes and your text shows up here.',
+  ft: 'ft', inch: 'in', copied: 'Copied', fail: 'Couldn’t copy, please call dispatch', copy: 'Copy the text', pause: 'Pause', play: 'Play', of: 'of', locale: 'en-US', what: {}
+};
+$$('.lang').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('bmc-lang', a.hreflang); } catch (e) {} }));
 
 /* ---- Dispatch: calls first, texts second. Confirm which number takes texts before launch. ---- */
 const TEL = '+12017977550';
 const apple = /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent);  // iOS and macOS Messages read &body=, Android reads ?body=
 const sms = body => `sms:${TEL}${apple ? '&' : '?'}body=${encodeURIComponent(body)}`;
-$$('[data-sms]').forEach(a => a.href = sms('Hi Matt, '));
+$$('[data-sms]').forEach(a => a.href = sms(ES ? "Hi Matt, I'm writing from the Spanish version of your website. " : 'Hi Matt, '));
 
 /* ---- Quarter yards: they sell in 1/4 yard steps ---- */
 const Q = ['', '¼', '½', '¾'], QA = ['', '1/4', '1/2', '3/4'];
@@ -24,7 +43,7 @@ function meter(el, ints) {
   const D = Array.from({ length: 11 }, (_, i) => `<span>${i % 10}</span>`).join(''), F = [...Q, ''].map(c => `<span>${c}</span>`).join('');
   const drums = [];
   for (let k = ints - 1; k >= 0; k--) { el.insertAdjacentHTML('beforeend', `<i><b>${D}</b></i>`); drums.push([el.lastElementChild.firstChild, 4 * 10 ** k, 10]); }
-  el.insertAdjacentHTML('beforeend', `<i class="q"><b>${F}</b></i><span class="u">cubic yards</span>`); drums.push([el.querySelector('.q b'), 1, 4]);
+  el.insertAdjacentHTML('beforeend', `<i class="q"><b>${F}</b></i><span class="u">${L.yd}</span>`); drums.push([el.querySelector('.q b'), 1, 4]);
   const max = 4 * 10 ** ints - 1;
   return (v, roll) => {
     const n = Math.max(0, Math.min(v * 4, max)), N = roll ? n : Math.round(n);
@@ -46,7 +65,7 @@ const yards = {
 const scene = $('#scene');
 if (scene) {
   const cv = $('#pour'), cx = cv.getContext('2d'), rig = $('#rig'), jobEl = $('#job'), setHero = meter($('#hm'), 2);
-  const JOBS = [['Patio, 12 × 16 ft', yards.slab(16, 12, 4)], ['Driveway, 18 × 24 ft', yards.slab(24, 18, 5)], ['Walkway, 3 × 30 ft', yards.slab(30, 3, 4)], ['Footing, 60 ft run', yards.foot(60, 16, 10)]].map(([j, y]) => [j, upQ(y)]);
+  const JOBS = [yards.slab(16, 12, 4), yards.slab(24, 18, 5), yards.slab(30, 3, 4), yards.foot(60, 16, 10)].map((y, i) => [L.jobs[i], upQ(y)]);
   let G, pat, hs, job = 0, phase = 'pour', clock = 0, poured = 0, screed = 0, fade = 1, last = 0, seen = true;
   const STEP = 3, POUR = 6.4;
   const grain = (w, h, base, dots, seed) => {
@@ -153,7 +172,7 @@ if (form) {
   const kind = () => $('[name=kind]:checked').value, via = () => $('[name=via]:checked');
   const fmt = v => String(+v.toFixed(2));
   const art = s => { s = s.trim(); const l = s.charAt(0).toLowerCase() + s.slice(1); return /^(a|an|the|my|our|some|\d+)\s|s$/i.test(l) ? l : (/^[aeiou]/i.test(l) ? 'an ' : 'a ') + l; };
-  const auto = w => { if (!W.dataset.user) W.value = w; };
+  const auto = w => { if (!W.dataset.user) { W.value = L.what[w] || w; W.dataset.en = w; } };
   let text = '';
   const box = (L, Wd, H, labs) => {
     const big = Math.max(L, Wd), s = 150 / big, l = Math.max(L * s, 22), w = Math.max(Wd * s, 22), z = Math.max(11, Math.min(90, H * s)), c = .866, q = .5;
@@ -166,24 +185,24 @@ if (form) {
   const calc = () => {
     const k = kind(), v = FIELDS[k].map(num), ok = v.every(Boolean), raw = ok ? yards[k](...v) : 0, y = k === 'yd' ? raw : upQ(raw);
     $$('[data-for]').forEach(d => d.hidden = d.dataset.for !== k);
-    let job = 'Add your sizes', art2 = '', dims = '';
+    let job = L.add, art2 = '', dims = '';
     if (ok) {
-      if (k === 'slab') { job = `Slab, ${fmt(v[0])} × ${fmt(v[1])} ft, ${fmt(v[2])} in thick`; dims = `It's ${fmt(v[0])} x ${fmt(v[1])} ft, ${fmt(v[2])} in thick.`; art2 = box(v[0], v[1], v[2] / 12, [fmt(v[0]) + ' ft', fmt(v[1]) + ' ft', fmt(v[2]) + ' in']); }
-      if (k === 'foot') { job = `Footing or wall, ${fmt(v[0])} ft long, ${fmt(v[1])} in wide, ${fmt(v[2])} in deep`; dims = `It's ${fmt(v[0])} ft long, ${fmt(v[1])} in wide, ${fmt(v[2])} in deep.`; art2 = box(v[0], v[1] / 12, v[2] / 12, [fmt(v[0]) + ' ft', fmt(v[1]) + ' in', fmt(v[2]) + ' in']); }
-      if (k === 'col') { job = `${fmt(v[2])} round columns, ${fmt(v[0])} in across, ${fmt(v[1])} ft tall`; dims = `${fmt(v[2])} columns, ${fmt(v[0])} in across, ${fmt(v[1])} ft tall.`; const r = Math.max(13, Math.min(34, v[0] * 1.5)), h = Math.max(26, Math.min(104, v[1] * 14)), n = Math.min(4, Math.round(v[2])), g = r * 2 + 12, x = 160 - (n - 1) * g / 2; for (let i = 0; i < n; i++) { const c = x + i * g, e = r * .36, b = 146; art2 += `<path d="M${c - r} ${b - h}v${h}a${r} ${e} 0 0 0 ${2 * r} 0v${-h}z" fill="#a9aea9" stroke="#1c1f20" stroke-width="2"/><ellipse cx="${c}" cy="${b - h}" rx="${r}" ry="${e}" fill="#c5c9c4" stroke="#1c1f20" stroke-width="2"/>`; } }
-      if (k === 'yd') { const c = Math.cbrt(y); job = `${fq(y)} cubic yards`; art2 = box(c * 1.5, c, c * .67); }
+      if (k === 'slab') { job = L.slab(fmt(v[0]), fmt(v[1]), fmt(v[2])); dims = `It's ${fmt(v[0])} x ${fmt(v[1])} ft, ${fmt(v[2])} in thick.`; art2 = box(v[0], v[1], v[2] / 12, [fmt(v[0]) + ' ' + L.ft, fmt(v[1]) + ' ' + L.ft, fmt(v[2]) + ' ' + L.inch]); }
+      if (k === 'foot') { job = L.foot(fmt(v[0]), fmt(v[1]), fmt(v[2])); dims = `It's ${fmt(v[0])} ft long, ${fmt(v[1])} in wide, ${fmt(v[2])} in deep.`; art2 = box(v[0], v[1] / 12, v[2] / 12, [fmt(v[0]) + ' ' + L.ft, fmt(v[1]) + ' ' + L.inch, fmt(v[2]) + ' ' + L.inch]); }
+      if (k === 'col') { job = L.col(fmt(v[0]), fmt(v[1]), fmt(v[2])); dims = `${fmt(v[2])} columns, ${fmt(v[0])} in across, ${fmt(v[1])} ft tall.`; const r = Math.max(13, Math.min(34, v[0] * 1.5)), h = Math.max(26, Math.min(104, v[1] * 14)), n = Math.min(4, Math.round(v[2])), g = r * 2 + 12, x = 160 - (n - 1) * g / 2; for (let i = 0; i < n; i++) { const c = x + i * g, e = r * .36, b = 146; art2 += `<path d="M${c - r} ${b - h}v${h}a${r} ${e} 0 0 0 ${2 * r} 0v${-h}z" fill="#a9aea9" stroke="#1c1f20" stroke-width="2"/><ellipse cx="${c}" cy="${b - h}" rx="${r}" ry="${e}" fill="#c5c9c4" stroke="#1c1f20" stroke-width="2"/>`; } }
+      if (k === 'yd') { const c = Math.cbrt(y); job = L.yds(fq(y)); art2 = box(c * 1.5, c, c * .67); }
     }
-    shape.innerHTML = art2; setQ(y); $('#live').textContent = ok ? fq(y) : '0'; $('#live-u').textContent = k === 'yd' ? 'yards' : 'yards, estimated'; $('.est').textContent = k === 'yd' ? 'Your yardage' : 'Estimated yardage';
+    shape.innerHTML = art2; setQ(y); $('#live').textContent = ok ? fq(y) : '0'; $('#live-u').textContent = k === 'yd' ? L.u : L.ue; $('.est').textContent = k === 'yd' ? L.own : L.est;
     const loads = Math.ceil(y / 11 - 1e-9);
-    $('#also').textContent = !ok ? 'Fill in every size to see your yards.' : y > 999 ? 'That’s a big one. Call dispatch and we’ll plan it with you.' : (k === 'yd' ? '' : 'Rounded up to the next quarter yard. ') + (loads <= 1 ? 'Fits on one truck.' : `About ${loads} truckloads.`);
-    const t = $('#t').value.trim(), d = $('#d').value, day = d ? new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : '';
-    const what = W.value.trim(), name = $('#n').value.trim(), notes = $('#m').value.trim().replace(/\s+/g, ' '), o = via();
-    $('#k-job').textContent = what && ok && !job.toLowerCase().startsWith(what.toLowerCase()) ? `${what}: ${job}` : job; $('#k-via').textContent = o.dataset.label; $('#k-town').textContent = t || 'Not filled in'; $('#k-day').textContent = day || 'Not filled in';
-    text = ok ? `Hi Matt, I'm looking for ${k === 'yd' ? '' : 'about '}${fq(y, 1)} yard${y > 1 ? 's' : ''}${t ? ' in ' + t : ''}${day ? ' on ' + day : ''}${what ? ' for ' + art(what) : ''}.${dims ? ' ' + dims : ''} ${o.dataset.say}${notes ? ' ' + notes : ''}${name ? ` Thanks, ${name}` : ''}` : '';
-    $('#msg').textContent = text || 'Add your sizes and your text shows up here.';
+    $('#also').textContent = !ok ? L.fill : y > 999 ? L.big : (k === 'yd' ? '' : L.round) + (loads <= 1 ? L.one : L.loads(loads));
+    const t = $('#t').value.trim(), d = $('#d').value, when = loc => d ? new Date(d + 'T12:00').toLocaleDateString(loc, { weekday: 'long', month: 'short', day: 'numeric' }) : '', day = when('en-US');
+    const what = W.dataset.en && !W.dataset.user ? W.dataset.en : W.value.trim(), shown = W.value.trim(), name = $('#n').value.trim(), notes = $('#m').value.trim().replace(/\s+/g, ' '), o = via();
+    $('#k-job').textContent = shown && ok && !job.toLowerCase().startsWith(shown.toLowerCase()) ? `${shown}: ${job}` : job; $('#k-via').textContent = o.dataset.label; $('#k-town').textContent = t || L.none; $('#k-day').textContent = when(L.locale) || L.none;
+    text = ok ? `Hi Matt, I'm looking for ${k === 'yd' ? '' : 'about '}${fq(y, 1)} yard${y > 1 ? 's' : ''}${t ? ' in ' + t : ''}${day ? ' on ' + day : ''}${what ? ' for ' + art(what) : ''}.${dims ? ' ' + dims : ''} ${o.dataset.say}${notes ? ' ' + notes : ''}${name ? ` Thanks, ${name}` : ''}${ES ? ' (I filled this out in Spanish.)' : ''}` : '';
+    $('#msg').textContent = text || L.empty;
     $('#text-it').href = sms(text || 'Hi Matt, ');
   };
-  form.addEventListener('input', e => { if (e.target === W) W.dataset.user = W.value.trim() ? 1 : ''; if (e.target.name === 'kind') auto(WHAT[kind()]); calc(); });
+  form.addEventListener('input', e => { if (e.target === W) { W.dataset.user = W.value.trim() ? 1 : ''; W.dataset.en = ''; } if (e.target.name === 'kind') auto(WHAT[kind()]); calc(); });
   form.addEventListener('submit', e => e.preventDefault());
   $$('.chips button').forEach(b => b.addEventListener('click', () => { b.dataset.p.split(',').forEach((n, i) => $('#' + FIELDS.slab[i]).value = n); auto(b.dataset.w); calc(); }));
   $$('[data-q]').forEach(b => b.addEventListener('click', () => { const v = nearQ(pq(YY.value)) || 0; YY.value = fq(Math.max(.25, Math.min(999.75, v + .25 * b.dataset.q))); calc(); }));
@@ -192,8 +211,8 @@ if (form) {
   const now = new Date(); $('#d').min = new Date(now - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy, please call dispatch'; }
-    setTimeout(() => b.textContent = 'Copy the text', 2600);
+    try { await navigator.clipboard.writeText(text); b.textContent = L.copied; } catch { b.textContent = L.fail; }
+    setTimeout(() => b.textContent = L.copy, 2600);
   });
   auto(WHAT[kind()]); calc();
   window.bmc = { fq, pq, upQ, nearQ };  // for the test script
@@ -203,7 +222,7 @@ if (form) {
 $$('.car').forEach(c => {
   const st = c.querySelector('.stage'), S = [...st.children], n = S.length, dots = c.querySelector('.dots'), pp = c.querySelector('.pp');
   let pos = 0, to = 0, fan = still ? 1 : .62, Wd = 1, raf = 0, prev = 0, at = -1, out = true, over = false, off = still, down = null;
-  dots.innerHTML = S.map((_, i) => `<button type="button" aria-label="${i + 1} of ${n}"><i></i></button>`).join('');
+  dots.innerHTML = S.map((_, i) => `<button type="button" aria-label="${i + 1} ${L.of} ${n}"><i></i></button>`).join('');
   const near = (i, p) => ((i - p + n / 2) % n + n) % n - n / 2; // shortest way round the loop
   const hold = () => c.classList.toggle('hold', out || over || off || !!down);
   const paint = () => {
@@ -235,7 +254,7 @@ $$('.car').forEach(c => {
   c.addEventListener('pointerleave', () => { over = false; hold(); });
   c.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { over = true; hold(); } });
   c.addEventListener('focusout', () => { over = false; hold(); });
-  pp.addEventListener('click', () => { off = !off; c.classList.toggle('off', off); pp.setAttribute('aria-label', off ? 'Play' : 'Pause'); over = false; hold(); });
+  pp.addEventListener('click', () => { off = !off; c.classList.toggle('off', off); pp.setAttribute('aria-label', off ? L.play : L.pause); over = false; hold(); });
   if (still) pp.hidden = true;
   new ResizeObserver(() => { Wd = S[0].offsetWidth * .93 + 12; paint(); }).observe(st);
   new IntersectionObserver(e => { out = !e[0].isIntersecting; hold(); if (!out && !still) wake(); }, { threshold: .3 }).observe(st);

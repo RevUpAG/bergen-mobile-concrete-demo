@@ -1,4 +1,4 @@
-<!--{"out": "index.html", "root": "", "canon": "", "home": "#top", "preload": "img/truck.webp",
+<!--{"canon": "", "preload": "img/truck.webp",
 "title": "Concrete Delivery & Pumping in North Jersey | Bergen Mobile Concrete",
 "desc": "Fresh concrete mixed at your site and metered by the yard, so you pay only for what you pour. Buggy, line pump and 33 m boom pump. Hawthorne, NJ. Call dispatch: 201-797-7550.",
 "ogtitle": "Bergen Mobile Concrete", "ogdesc": "Concrete delivery and pumping across North Jersey. Call or text dispatch to order.",
@@ -17,7 +17,7 @@
   </div>
   <div class="scene" id="scene">
     <canvas id="pour" aria-hidden="true"></canvas>
-    <img class="rig" id="rig" src="img/truck.webp" width="1400" height="740" alt="Illustration of a Bergen Mobile Concrete mixer truck pouring concrete" fetchpriority="high">
+    <img class="rig" id="rig" src="{{root}}img/truck.webp" width="1400" height="740" alt="Illustration of a Bergen Mobile Concrete mixer truck pouring concrete" fetchpriority="high">
     <div class="gauge" aria-hidden="true">
       <p><span id="job">Patio, 12 × 16 ft</span><small>You pay for what it reads.</small></p>
       <div class="meter" id="hm"></div>
@@ -36,27 +36,27 @@
     <p class="lede">Tell us where the forms are. We bring the machine that gets there.</p>
     <div class="where">
       <div class="spots" role="tablist" aria-label="Where the concrete needs to go">
-        <button role="tab" id="t-curb" aria-controls="u-curb" aria-selected="true" data-k="curb"><img src="img/art-mixer.webp" width="320" height="169" alt="" loading="lazy"><b>Right at the curb</b></button>
-        <button role="tab" id="t-gate" aria-controls="u-gate" aria-selected="false" tabindex="-1" data-k="gate"><img src="img/logo-buggy.webp" width="320" height="254" alt="" loading="lazy"><b>Through a gate</b></button>
-        <button role="tab" id="t-back" aria-controls="u-back" aria-selected="false" tabindex="-1" data-k="back"><img src="img/art-pump.webp" width="300" height="219" alt="" loading="lazy"><b>Way out back</b></button>
-        <button role="tab" id="t-over" aria-controls="u-over" aria-selected="false" tabindex="-1" data-k="over"><img src="img/art-boom.webp" width="360" height="129" alt="" loading="lazy"><b>Over a fence or wall</b></button>
+        <button role="tab" id="t-curb" aria-controls="u-curb" aria-selected="true" data-k="curb"><img src="{{root}}img/art-mixer.webp" width="320" height="169" alt="" loading="lazy"><b>Right at the curb</b></button>
+        <button role="tab" id="t-gate" aria-controls="u-gate" aria-selected="false" tabindex="-1" data-k="gate"><img src="{{root}}img/logo-buggy.webp" width="320" height="254" alt="" loading="lazy"><b>Through a gate</b></button>
+        <button role="tab" id="t-back" aria-controls="u-back" aria-selected="false" tabindex="-1" data-k="back"><img src="{{root}}img/art-pump.webp" width="300" height="219" alt="" loading="lazy"><b>Way out back</b></button>
+        <button role="tab" id="t-over" aria-controls="u-over" aria-selected="false" tabindex="-1" data-k="over"><img src="{{root}}img/art-boom.webp" width="360" height="129" alt="" loading="lazy"><b>Over a fence or wall</b></button>
       </div>
       <div class="units">
         <article class="unit on" id="u-curb" role="tabpanel" aria-labelledby="t-curb">
-          <div class="ph"><img src="img/mixer.webp" width="1080" height="608" alt="White Bergen Mobile Concrete mixer truck parked on a job site" loading="lazy"></div>
+          <div class="ph"><img src="{{root}}img/mixer.webp" width="1080" height="608" alt="White Bergen Mobile Concrete mixer truck parked on a job site" loading="lazy"></div>
           <div class="tx"><h3>Metered mixer truck</h3><p>It carries sand, stone and cement separately and mixes your design on the spot, so the last yard is as fresh as the first.</p><ul><li>Up to 11 yards on one truck</li><li>Small loads welcome</li><li>Standard, high-strength, flowable fill, Rapid&nbsp;Set</li></ul><button class="btn ink" type="button" data-use="curb">Use this for my pour</button></div>
         </article>
         <article class="unit" id="u-gate" role="tabpanel" aria-labelledby="t-gate">
-          <div class="ph"><img src="img/buggy.webp" width="1116" height="840" alt="Orange tracked buggy dumping concrete at a house footing" loading="lazy"></div>
+          <div class="ph"><img src="{{root}}img/buggy.webp" width="1116" height="840" alt="Orange tracked buggy dumping concrete at a house footing" loading="lazy"></div>
           <div class="tx"><h3>Tracked concrete buggy</h3><p>Our operator drives it from the truck to your forms. Nobody pushes a wheelbarrow.</p><ul><li>Fits through a 37-inch opening</li><li>Half a yard each trip</li><li>Patios, walkways, pool decks</li></ul><button class="btn ink" type="button" data-use="gate">Use this for my pour</button></div>
         </article>
         <article class="unit" id="u-back" role="tabpanel" aria-labelledby="t-back">
-          <div class="ph"><img src="img/linepump.webp" width="950" height="713" alt="Rear hopper of the Bergen Mobile Concrete line pump truck" loading="lazy"></div>
-          <div class="tx"><h3>Line pump</h3><p>Hose runs from the truck to the pour. One call schedules the concrete and the pump.</p><ul><li>Reaches up to 300 ft</li><li>2½-inch line for ⅜-inch pea gravel mix</li><li>4-inch line for standard ¾-inch stone mixes</li></ul><button class="btn ink" type="button" data-use="back">Use this for my pour</button><a class="more" href="concrete-pumping-service-new-jersey/">Pumping details</a></div>
+          <div class="ph"><img src="{{root}}img/linepump.webp" width="950" height="713" alt="Rear hopper of the Bergen Mobile Concrete line pump truck" loading="lazy"></div>
+          <div class="tx"><h3>Line pump</h3><p>Hose runs from the truck to the pour. One call schedules the concrete and the pump.</p><ul><li>Reaches up to 300 ft</li><li>2½-inch line for ⅜-inch pea gravel mix</li><li>4-inch line for standard ¾-inch stone mixes</li></ul><button class="btn ink" type="button" data-use="back">Use this for my pour</button><a class="more" href="{{site}}concrete-pumping-service-new-jersey/">Pumping details</a></div>
         </article>
         <article class="unit" id="u-over" role="tabpanel" aria-labelledby="t-over">
-          <div class="ph"><img src="img/boom.webp" width="1200" height="800" alt="Bergen Mobile Concrete boom pump raised on a residential job" loading="lazy"></div>
-          <div class="tx"><h3>33-meter boom pump</h3><p>The Z-fold boom reaches over fences, walls and landscaping and sets the concrete where you need it.</p><ul><li>33 meters, about 108 ft</li><li>Foundations, walls, slabs, pool decks</li><li>Fed by our own mixers</li></ul><button class="btn ink" type="button" data-use="over">Use this for my pour</button><a class="more" href="concrete-pumping-service-new-jersey/">Pumping details</a></div>
+          <div class="ph"><img src="{{root}}img/boom.webp" width="1200" height="800" alt="Bergen Mobile Concrete boom pump raised on a residential job" loading="lazy"></div>
+          <div class="tx"><h3>33-meter boom pump</h3><p>The Z-fold boom reaches over fences, walls and landscaping and sets the concrete where you need it.</p><ul><li>33 meters, about 108 ft</li><li>Foundations, walls, slabs, pool decks</li><li>Fed by our own mixers</li></ul><button class="btn ink" type="button" data-use="over">Use this for my pour</button><a class="more" href="{{site}}concrete-pumping-service-new-jersey/">Pumping details</a></div>
         </article>
       </div>
     </div>
@@ -110,14 +110,14 @@
   <div class="wrap"><h2 id="h-j">On the job</h2></div>
   <div class="car photos hold" role="region" aria-roledescription="carousel" aria-label="Job photos">
     <div class="stage" tabindex="0">
-      <figure class="on"><img src="img/job-boom.webp" width="1170" height="825" alt="Boom pump hose over foundation walls with two mixers behind" loading="lazy" draggable="false"><figcaption>Boom pump at a foundation</figcaption></figure>
-      <figure><img src="img/job-pump.webp" width="1200" height="900" alt="Mixer feeding a line pump next to a retaining wall form" loading="lazy" draggable="false"><figcaption>Mixer feeding the line pump</figcaption></figure>
-      <figure><img src="img/job-yard.webp" width="1200" height="900" alt="Buggy dumping concrete into a wood form beside a lawn" loading="lazy" draggable="false"><figcaption>Buggy at a backyard form</figcaption></figure>
-      <figure><img src="img/job-foundation.webp" width="1200" height="900" alt="Pump truck and mixer at the edge of a residential excavation" loading="lazy" draggable="false"><figcaption>Pump and mixer at a new house</figcaption></figure>
-      <figure><img src="img/job-lettering.webp" width="750" height="562" alt="Side of a mixer truck lettered Bergen Mobile Concrete" loading="lazy" draggable="false"><figcaption>One of our mixer trucks</figcaption></figure>
-      <figure><img src="img/job-site.webp" width="750" height="562" alt="Mixer pouring into an excavator bucket" loading="lazy" draggable="false"><figcaption>Pouring into an excavator bucket</figcaption></figure>
-      <figure><img src="img/job-chute.webp" width="742" height="561" alt="Operator at the back of a mixer truck with its chute lowered" loading="lazy" draggable="false"><figcaption>Mixing at the curb</figcaption></figure>
-      <figure><img src="img/job-street.webp" width="750" height="562" alt="Mixer truck loading a buggy on a residential street" loading="lazy" draggable="false"><figcaption>Loading a buggy in the street</figcaption></figure>
+      <figure class="on"><img src="{{root}}img/job-boom.webp" width="1170" height="825" alt="Boom pump hose over foundation walls with two mixers behind" loading="lazy" draggable="false"><figcaption>Boom pump at a foundation</figcaption></figure>
+      <figure><img src="{{root}}img/job-pump.webp" width="1200" height="900" alt="Mixer feeding a line pump next to a retaining wall form" loading="lazy" draggable="false"><figcaption>Mixer feeding the line pump</figcaption></figure>
+      <figure><img src="{{root}}img/job-yard.webp" width="1200" height="900" alt="Buggy dumping concrete into a wood form beside a lawn" loading="lazy" draggable="false"><figcaption>Buggy at a backyard form</figcaption></figure>
+      <figure><img src="{{root}}img/job-foundation.webp" width="1200" height="900" alt="Pump truck and mixer at the edge of a residential excavation" loading="lazy" draggable="false"><figcaption>Pump and mixer at a new house</figcaption></figure>
+      <figure><img src="{{root}}img/job-lettering.webp" width="750" height="562" alt="Side of a mixer truck lettered Bergen Mobile Concrete" loading="lazy" draggable="false"><figcaption>One of our mixer trucks</figcaption></figure>
+      <figure><img src="{{root}}img/job-site.webp" width="750" height="562" alt="Mixer pouring into an excavator bucket" loading="lazy" draggable="false"><figcaption>Pouring into an excavator bucket</figcaption></figure>
+      <figure><img src="{{root}}img/job-chute.webp" width="742" height="561" alt="Operator at the back of a mixer truck with its chute lowered" loading="lazy" draggable="false"><figcaption>Mixing at the curb</figcaption></figure>
+      <figure><img src="{{root}}img/job-street.webp" width="750" height="562" alt="Mixer truck loading a buggy on a residential street" loading="lazy" draggable="false"><figcaption>Loading a buggy in the street</figcaption></figure>
     </div>
     {{ctl:photo}}
   </div>

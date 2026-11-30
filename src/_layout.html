@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,19 +7,22 @@
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <link rel="canonical" href="https://www.bergenmobileconcrete.com/{{canon}}">
+<link rel="alternate" hreflang="en" href="https://www.bergenmobileconcrete.com/{{canon_en}}"><link rel="alternate" hreflang="es" href="https://www.bergenmobileconcrete.com/es/{{canon_en}}">
 <meta name="theme-color" content="#474d50">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bergen Mobile Concrete"><meta property="og:title" content="{{ogtitle}}">
 <meta property="og:description" content="{{ogdesc}}">
 <meta property="og:image" content="https://revupag.github.io/bergen-mobile-concrete-demo/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Bergen Mobile Concrete logo and mixer truck"><!-- point to the final domain at launch -->
-<meta property="og:locale" content="en_US">
+<meta property="og:locale" content="{{locale}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{{root}}img/favicon.png"><link rel="apple-touch-icon" href="{{root}}img/touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{{root}}style.css">
 <link rel="preload" as="image" href="{{root}}{{preload}}">
-<script>document.documentElement.className = 'js'</script>
+<script>document.documentElement.className = 'js';
+/* language: ?lang=es or the visitor's last choice */
+try { const q = new URLSearchParams(location.search).get('lang'), s = q || localStorage.getItem('bmc-lang'); if (q) localStorage.setItem('bmc-lang', q); if (s !== '{{lang}}' && /^(en|es)$/.test(s)) location.replace('{{alt}}' + location.hash); } catch (e) {}</script>
 <script type="application/ld+json">{{ld}}</script>
 </head>
 <body>
@@ -34,6 +37,7 @@
   <div class="wrap nav" id="nav">
     <a class="logo" href="{{home}}" aria-label="Bergen Mobile Concrete, home"><img src="{{root}}img/logo.webp" width="820" height="600" alt="Bergen Mobile Concrete, 201-797-7550"></a>
     <nav aria-label="Main"><ul class="menu" id="menu">{{nav}}</ul></nav>
+    <a class="lang" href="{{alt}}" hreflang="{{altlang}}" lang="{{altlang}}" aria-label="{{altname}}">{{ALT}}</a>
     <a class="btn" href="tel:+12017977550" aria-label="Call dispatch at 201-797-7550"><svg aria-hidden="true"><use href="#tel"/></svg><span>201-797-7550</span></a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 7h22M3 14h22M3 21h22"/></svg></button>
   </div>
@@ -48,7 +52,7 @@
     <div class="ft">
       <img class="emblem" src="{{root}}img/logo.webp" width="820" height="600" alt="Bergen Mobile Concrete logo" loading="lazy">
       <div><p>Concrete delivery and pumping<br>67 Goffle Rd, Hawthorne, NJ 07506<br>Monday to Saturday, 7 AM to 5 PM</p></div>
-      <ul><li><a href="tel:+12017977550">Call dispatch: 201-797-7550</a></li><li><a href="sms:+12017977550" data-sms>Text dispatch</a></li><li><a href="{{root}}concrete-pumping-service-new-jersey/">Concrete pumping</a></li></ul>
+      <ul><li><a href="tel:+12017977550">Call dispatch: 201-797-7550</a></li><li><a href="sms:+12017977550" data-sms>Text dispatch</a></li><li><a href="{{site}}concrete-pumping-service-new-jersey/">Concrete pumping</a></li></ul>
       <div class="soc"><a href="https://www.facebook.com/BergenMobileConcrete" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/bergenmobileconcrete/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@BergenMobileConcreteHawthorne" target="_blank" rel="noopener">YouTube</a></div>
     </div>
     <p class="legal">© 2026 Bergen Mobile Concrete LLC. Google rating and review count checked November 24, 2026.</p>
